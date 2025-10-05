@@ -1,0 +1,15 @@
+import { StyleSheet, Text, View } from 'react-native';
+
+export default function BattlesScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.text}>Batallas</Text>
+      <Text>Próximamente...</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  text: { fontSize: 24, fontWeight: 'bold' },
+});

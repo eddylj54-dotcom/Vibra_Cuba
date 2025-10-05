@@ -1,0 +1,3 @@
+interface MediaStream {
+  toURL(): string;
+}
