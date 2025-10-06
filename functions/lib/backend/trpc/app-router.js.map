@@ -1,0 +1,1 @@
+{"version":3,"file":"app-router.js","sourceRoot":"","sources":["../../../../backend/trpc/app-router.ts"],"names":[],"mappings":";;;;;;AAAA,qDAAoD;AACpD,sEAAgD;AAEnC,QAAA,SAAS,GAAG,IAAA,iCAAgB,EAAC;IACxC,OAAO,EAAE,IAAA,iCAAgB,EAAC;QACxB,EAAE,EAAE,eAAO;KACZ,CAAC;CACH,CAAC,CAAC"}

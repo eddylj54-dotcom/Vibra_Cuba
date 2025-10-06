@@ -7,10 +7,17 @@
     "sourceMap": true,
     "strict": true,
     "target": "es2017",
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "paths": {
+      "hono/adapter/firebase": ["./src/hono-adapter-firebase.mock.js"],
+      "@backend/*": ["../backend/*"]
+    }
   },
   "compileOnSave": true,
   "include": [
-    "src"
+    "src",
+    "../backend"
   ]
 }

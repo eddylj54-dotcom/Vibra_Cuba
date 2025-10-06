@@ -1,4 +1,5 @@
+import app from "@backend/index";
 import * as functions from "firebase-functions";
-import app from "./app"; // Importa la aplicación Hono desde app.ts
+import { handle } from "hono/adapter/firebase";
 
-export const api = functions.https.onRequest(app.fetch);
+export const api = functions.https.onRequest(handle(app));

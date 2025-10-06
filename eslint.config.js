@@ -17,6 +17,7 @@ module.exports = [
     settings: {
       'import/extensions': allExtensions,
       'import/resolver': {
+        typescript: {},
         node: { extensions: allExtensions },
       },
     },
@@ -44,5 +45,25 @@ module.exports = [
   },
   {
     files: ['*.web.*'],
+  },
+  // Configuration for the functions/ directory
+  {
+    files: ['functions/**/*.ts'],
+    settings: {
+      'import/resolver': {
+        typescript: {
+          project: 'functions/tsconfig.json',
+        },
+      },
+    },
+  },
+  // Configuration for test files
+  {
+    files: ['**/*.test.ts', '**/*.spec.ts', '**/*.mock.js'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
   },
 ];

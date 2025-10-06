@@ -7,7 +7,9 @@
     "shell": "firebase functions:shell",
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
-    "logs": "firebase functions:log"
+    "logs": "firebase functions:log",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
   },
   "engines": {
     "node": "18"
@@ -33,5 +35,6 @@
     "firebase-functions-test": "^3.1.0",
     "typescript": "^5.3.3"
   },
-  "private": true
+  "private": true,
+  "version": "1.0.0"
 }

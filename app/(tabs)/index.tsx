@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
+  console.log("--- RENDERIZANDO PANTALLA PRINCIPAL (app/(tabs)/index.tsx) ---");
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>

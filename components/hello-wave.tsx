@@ -24,7 +24,7 @@ export function HelloWave() {
       4, // repeat 4 times
       true // reverse
     );
-  }, []);
+  }, [rotation]);
 
   return (
     <Animated.Text style={[styles.text, animatedStyle]}>

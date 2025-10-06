@@ -1,8 +1,6 @@
-import 'jest';
 
 // Mockear el módulo 'firebase-functions' antes de cualquier importación.
-// Esto nos permite espiar las llamadas a sus métodos.
-const mockOnRequest = jest.fn();
+const mockOnRequest = jest.fn(() => () => {});
 jest.mock('firebase-functions', () => ({
   https: {
     onRequest: mockOnRequest,
@@ -10,14 +8,11 @@ jest.mock('firebase-functions', () => ({
 }));
 
 // Mockear nuestra aplicación Hono para aislar la prueba.
-// Solo nos interesa saber que su método 'fetch' se está usando, no lo que hace.
-const mockAppFetch = jest.fn();
-jest.mock('./app', () => ({
-  __esModule: true, // Necesario para mockear un export default en ES Modules
-  default: {
-    fetch: mockAppFetch,
-  },
-}));
+const mockApp = { name: 'my-app' };
+jest.mock('../../backend', () => mockApp);
+
+// Importar el 'handle' mockeado a través de moduleNameMapper
+const { handle } = require('hono/adapter/firebase');
 
 describe('Cloud Functions Entry Point (index.ts)', () => {
   beforeEach(() => {
@@ -25,17 +20,19 @@ describe('Cloud Functions Entry Point (index.ts)', () => {
     jest.clearAllMocks();
   });
 
-  it('should create an https function and wire it to the Hono app', () => {
+  it('should create an https function and wire it to the Hono app via the adapter', () => {
     // Importar el archivo index.ts. Esto ejecutará el código y definirá las funciones.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const myFunctions = require('./index');
 
     // 1. Verificar que la función 'api' se exporta correctamente.
     expect(myFunctions.api).toBeDefined();
 
-    // 2. Verificar que 'functions.https.onRequest' fue llamado exactamente una vez.
-    expect(mockOnRequest).toHaveBeenCalledTimes(1);
+    // 2. Verificar que el adaptador 'handle' de Hono fue llamado con nuestra app.
+    expect(handle).toHaveBeenCalledWith(mockApp);
 
-    // 3. Verificar que se pasó el método 'fetch' de nuestra app Hono como manejador.
-    expect(mockOnRequest).toHaveBeenCalledWith(mockAppFetch);
+    // 3. Verificar que 'functions.https.onRequest' fue llamado con el resultado del adaptador.
+    expect(mockOnRequest).toHaveBeenCalledWith(expect.any(Function));
   });
 });
+
