@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "streams": {
+      ".read": "true",
+      ".write": "auth != null",
+      "$streamId": {
+        ".read": "true",
+        ".write": "auth != null",
+        "viewerCount": {
+          ".write": true
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "signaling": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

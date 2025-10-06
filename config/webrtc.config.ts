@@ -80,17 +80,3 @@ export const getEncodingParameters = (quality: keyof typeof STREAM_QUALITY = 'ME
     },
   ];
 };
-
-// Configuración de SDP para optimizar
-export const transformSDP = (sdp: string): string => {
-  let transformedSDP = sdp;
-  
-  // Forzar codec VP8 o H.264 (más eficientes para conexiones lentas)
-  // VP8 es bueno para web, H.264 es mejor para mobile
-  transformedSDP = transformedSDP.replace(
-    /(m=video.*\r\n)/,
-    '$1a=fmtp:96 x-google-start-bitrate=1000\r\n'
-  );
-  
-  return transformedSDP;
-};

@@ -1,5 +1,5 @@
 // hooks/useStream.ts
-import { getMediaConstraints, transformSDP, WebRTCConfig } from '../config/webrtc.config';
+import { getMediaConstraints, WebRTCConfig } from '../config/webrtc.config';
 import { getDatabase, onValue, push, ref, remove, set } from 'firebase/database';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { 
@@ -69,9 +69,9 @@ export const useStream = (streamId?: string) => {
       setIsConnecting(false);
 
       return newStreamId;
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error starting stream:', err);
-      setError('No se pudo iniciar la transmisión');
+      setError(`Error al iniciar: ${err.message || 'Error desconocido'}`);
       setIsConnecting(false);
       throw err;
     }
@@ -110,9 +110,6 @@ export const useStream = (streamId?: string) => {
       );
 
       const answer = await pc.createAnswer();
-      if (answer.sdp) {
-        answer.sdp = transformSDP(answer.sdp);
-      }
       await pc.setLocalDescription(answer);
 
       const answerRef = ref(database, `signaling/${streamId}/${viewerId}/answer`);
@@ -185,9 +182,9 @@ export const useStream = (streamId?: string) => {
       });
 
       setIsConnecting(false);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error joining stream:', err);
-      setError('No se pudo conectar a la transmisión');
+      setError(`Error al unirse: ${err.message || 'Error desconocido'}`);
       setIsConnecting(false);
       throw err;
     }
@@ -234,9 +231,9 @@ export const useStream = (streamId?: string) => {
         await videoTrack.applyConstraints(constraints.video as any);
         setQuality(newQuality);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error changing quality:', err);
-      setError('No se pudo cambiar la calidad');
+      setError(`Error al cambiar calidad: ${err.message || 'Error desconocido'}`);
     }
   }, [localStream]);
 

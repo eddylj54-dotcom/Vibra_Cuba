@@ -29,7 +29,7 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.replace('/(tabs)');
+      // La redirección es manejada por el observer en _layout.tsx
     } catch (error: any) {
       let errorMessage = 'Error al iniciar sesión';
       

@@ -65,14 +65,9 @@ export default function RegisterScreen() {
 
       Alert.alert(
         'Cuenta creada',
-        '¡Bienvenido a Vibra!',
-        [
-          {
-            text: 'OK',
-            onPress: () => router.replace('/(tabs)'),
-          },
-        ]
+        '¡Bienvenido a Vibra! Serás redirigido en un momento.'
       );
+      // La redirección es manejada por el observer en _layout.tsx
     } catch (error: any) {
       let errorMessage = 'Error al crear la cuenta';
       
